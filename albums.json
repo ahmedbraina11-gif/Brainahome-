@@ -1,8 +1,20 @@
 [
-  { "id": "living-room", "title": { "ar": "صالات", "en": "Living rooms", "tr": "Salonlar" } },
-  { "id": "bedrooms",    "title": { "ar": "غرف نوم", "en": "Bedrooms", "tr": "Yatak odaları" } },
-  { "id": "kids",        "title": { "ar": "غرف أطفال وشباب", "en": "Kids and youth rooms", "tr": "Çocuk ve genç odaları" } },
-  { "id": "kitchens",    "title": { "ar": "مطابخ", "en": "Kitchens", "tr": "Mutfaklar" } },
-  { "id": "corridor",    "title": { "ar": "كريدور", "en": "Corridors", "tr": "Koridor" } },
-  { "id": "our-works",   "title": { "ar": "أعمالنا", "en": "Our works", "tr": "Çalışmalarımız" } }
+  { "id": "living-room",   "title": { "ar": "صالات",            "en": "Living rooms",         "tr": "Salonlar" } },
+  { "id": "bedroom",       "title": { "ar": "غرف نوم",          "en": "Bedrooms",             "tr": "Yatak odaları" } },
+  { "id": "kids-room",     "title": { "ar": "غرف أطفال وشباب",  "en": "Kids and youth rooms", "tr": "Çocuk ve genç odaları" } },
+  { "id": "kitchen",       "title": { "ar": "مطابخ",            "en": "Kitchens",             "tr": "Mutfaklar" } },
+  { "id": "dining-room",   "title": { "ar": "غرف طعام",         "en": "Dining rooms",         "tr": "Yemek odaları" } },
+  { "id": "dressing-room", "title": { "ar": "غرف ملابس",        "en": "Dressing rooms",       "tr": "Giyinme odaları" } },
+  { "id": "bathroom",      "title": { "ar": "حمامات",           "en": "Bathrooms",            "tr": "Banyolar" } },
+  { "id": "entryway-unit", "title": { "ar": "مداخل وكريدور",     "en": "Entryways & corridors","tr": "Antre ve koridor" } },
+  { "id": "office",        "title": { "ar": "مكاتب",            "en": "Offices",              "tr": "Ofisler" } },
+  { "id": "chairs",        "title": { "ar": "كراسي",            "en": "Chairs",               "tr": "Sandalyeler" } },
+  { "id": "coffee-table",  "title": { "ar": "طاولات قهوة",      "en": "Coffee tables",        "tr": "Sehpalar" } },
+  { "id": "coffee-bar",    "title": { "ar": "ركن قهوة",         "en": "Coffee bars",          "tr": "Kahve köşesi" } },
+  { "id": "bookcase",      "title": { "ar": "مكتبات",           "en": "Bookcases",            "tr": "Kitaplıklar" } },
+  { "id": "fireplace",     "title": { "ar": "مدافئ",            "en": "Fireplaces",           "tr": "Şömineler" } },
+  { "id": "laundry-room",  "title": { "ar": "غرف غسيل",         "en": "Laundry rooms",        "tr": "Çamaşır odaları" } },
+  { "id": "makeup-vanity", "title": { "ar": "طاولات تزيين",     "en": "Makeup vanities",      "tr": "Makyaj masaları" } },
+  { "id": "sun-room",      "title": { "ar": "غرف شمسية",        "en": "Sun rooms",            "tr": "Kış bahçesi" } },
+  { "id": "our-works",     "title": { "ar": "أعمالنا",          "en": "Our works",            "tr": "Çalışmalarımız" } }
 ]
