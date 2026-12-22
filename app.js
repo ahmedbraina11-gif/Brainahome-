@@ -1,4 +1,4 @@
-/* Braina Home: texts in ar/en/tr.json, contact in site.json, albums in albums.json. */
+/* Braina Home: texts in ar/en/tr.json, contact in site.json, albums in albums.json, photos in gallery.json. */
 (function () {
   'use strict';
   var LANGS = ['ar', 'en', 'tr'];
@@ -106,7 +106,11 @@
     box.hidden = albums.length < 2;
   }
 
-  function photoUrl(id, file) { return file; }
+  function photoUrl(id, file) {
+    if (/^(https?:)?\//.test(file)) return file;
+    if (file.indexOf('images/') === 0) return encodeURI(file);
+    return 'images/' + encodeURIComponent(id) + '/' + encodeURIComponent(file);
+  }
 
   function renderGrid() {
     var grid = $('grid'); grid.innerHTML = '';
@@ -159,28 +163,12 @@
   });
   $('year').textContent = new Date().getFullYear();
 
-  function probe(url) {
-    return new Promise(function (res) {
-      var i = new Image(); i.onload = function () { res(true); }; i.onerror = function () { res(false); }; i.src = url;
-    });
-  }
-  // Photos are found automatically: <album>-01.jpg, <album>-02.jpg ... until a number is missing.
-  function discover() {
-    return Promise.all(state.albums.map(function (a) {
-      var out = [];
-      function next(n) {
-        var f = a.id + '-' + (n < 10 ? '0' : '') + n + '.jpg';
-        return probe(f).then(function (ok) {
-          if (!ok || n >= 99) return out;
-          out.push(f); return next(n + 1);
-        });
-      }
-      return next(1).then(function (list) { state.gallery[a.id] = list; });
-    })).then(function () { renderTabs(); renderGrid(); });
-  }
-
-  Promise.all([json('site.json'), json('albums.json')])
-    .then(function (r) { state.site = r[0]; state.albums = r[1]; return setLang(pickLang()); })
-    .then(discover)
+  Promise.all([json('site.json'), json('albums.json'), json('gallery.json').catch(function () { return {}; })])
+    .then(function (r) {
+      state.site = r[0];
+      state.albums = r[1];
+      state.gallery = r[2] || {};
+      return setLang(pickLang());
+    })
     .catch(function (e) { console.error(e); });
 })();
