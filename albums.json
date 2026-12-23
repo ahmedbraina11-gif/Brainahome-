@@ -4,7 +4,7 @@
   { "id": "kids-room",     "title": { "ar": "غرف أطفال وشباب",  "en": "Kids and youth rooms", "tr": "Çocuk ve genç odaları" } },
   { "id": "kitchen",       "title": { "ar": "مطابخ",            "en": "Kitchens",             "tr": "Mutfaklar" } },
   { "id": "dining-room",   "title": { "ar": "غرف طعام",         "en": "Dining rooms",         "tr": "Yemek odaları" } },
-  { "id": "dressing-room", "title": { "ar": "غرف ملابس",        "en": "Dressing rooms",       "tr": "Giyinme odaları" } },
+  { "id": "dressing-room", "title": { "ar": "درسوار",        "en": "Dressing rooms",       "tr": "Giyinme odaları" } },
   { "id": "bathroom",      "title": { "ar": "حمامات",           "en": "Bathrooms",            "tr": "Banyolar" } },
   { "id": "entryway-unit", "title": { "ar": "مداخل وكريدور",     "en": "Entryways & corridors","tr": "Antre ve koridor" } },
   { "id": "office",        "title": { "ar": "مكاتب",            "en": "Offices",              "tr": "Ofisler" } },
