@@ -109,7 +109,7 @@ html[lang="ar"] .hero-text h1{ line-height:1.35; }
 @media (min-width:860px){ .about{ grid-template-columns:1.1fr .9fr; gap:5rem; } }
 
 /* gallery */
-.tabs{ display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.6rem; margin-bottom:1.4rem; scrollbar-width:thin; }
+.tabs{ display:flex; flex-wrap:wrap; gap:.5rem; padding-bottom:.6rem; margin-bottom:1.4rem; }
 .tabs button{
   flex:0 0 auto; font:inherit; font-size:.92rem; color:var(--marble);
   background:none; border:1px solid rgba(200,145,94,.45); border-radius:999px;
