@@ -15,6 +15,6 @@
   { "id": "fireplace",     "title": { "ar": "مدافئ",            "en": "Fireplaces",           "tr": "Şömineler" } },
   { "id": "laundry-room",  "title": { "ar": "غرف غسيل",         "en": "Laundry rooms",        "tr": "Çamaşır odaları" } },
   { "id": "makeup-vanity", "title": { "ar": "طاولات تزيين",     "en": "Makeup vanities",      "tr": "Makyaj masaları" } },
-  { "id": "sun-room",      "title": { "ar": "غرف شمسية",        "en": "Sun rooms",            "tr": "Kış bahçesi" } },
+  { "id": "sun-room",      "title": { "ar": "غرف الشباب",        "en": "Youth rooms",            "tr": "Gen odalari" } },
   { "id": "our-works",     "title": { "ar": "أعمالنا",          "en": "Our works",            "tr": "Çalışmalarımız" } }
 ]
