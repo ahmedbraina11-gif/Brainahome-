@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marcellus&family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="catalog.css?v=3">
   <style>
     /* تنسيق شريط الإعلانات المؤقتة العلوي (الهوية الخضراء المخملية والذهبية) */
     .bh-live-banner {
@@ -345,7 +345,7 @@
     position: fixed;
     bottom: 24px;
     right: 24px;
-    z-index: 99999;
+    z-index: 9995;
     font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
   }
 
@@ -1026,6 +1026,69 @@
 <div class="bh-toast" id="bh-toast" role="status" aria-live="polite"></div>
 
 <script src="products.js"></script>
-<script src="catalog.js"></script>
+<script src="catalog.js?v=3"></script>
+<!-- تثبيت طبقة وترتيب الشريط السفلي بعد ستايل ويدجت الدردشة لمنع التراكب على الجوال (RTL/LTR) -->
+<style>
+  @media (max-width: 768px) {
+    html[dir="rtl"] #bh-chat-wrapper,
+    html[dir="ltr"] #bh-chat-wrapper,
+    #bh-chat-wrapper {
+      position: fixed !important;
+      right: 12px !important;
+      left: auto !important;
+      bottom: calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 9995 !important;
+      width: 40px !important;
+      height: 40px !important;
+    }
+    #bh-chat-toggle {
+      width: 40px !important;
+      height: 40px !important;
+      margin: 0 !important;
+    }
+    #bh-chat-toggle svg {
+      width: 19px !important;
+      height: 19px !important;
+    }
+    #bh-chat-box {
+      position: fixed !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 9999 !important;
+      width: auto !important;
+      max-width: none !important;
+      height: min(490px, calc(100dvh - 132px)) !important;
+      margin: 0 !important;
+    }
+    html[lang="ar"] .float-wa,
+    html[dir="rtl"] .float-wa,
+    html[dir="ltr"] .float-wa,
+    .float-wa {
+      position: fixed !important;
+      right: 60px !important;
+      left: auto !important;
+      bottom: calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 9995 !important;
+      width: 40px !important;
+      height: 40px !important;
+    }
+    html[dir="rtl"] .bh-q-float,
+    html[dir="ltr"] .bh-q-float,
+    .bh-q-float {
+      position: fixed !important;
+      left: 12px !important;
+      right: auto !important;
+      bottom: calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 9995 !important;
+      height: 40px !important;
+      min-height: 40px !important;
+    }
+    #catalog,
+    .bh-catalog-band {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+</style>
 </body>
 </html>
