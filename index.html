@@ -45,7 +45,7 @@
       margin: 40px auto;
       padding: 25px;
       background-color: #f8faf9;
-      border-right: 4px solid #0B3B24;
+      border-inline-start: 4px solid #0B3B24;
       border-radius: 8px;
     }
     .bh-archive-title {
@@ -138,7 +138,7 @@
   <section class="band marble">
     <div class="wrap">
       <div class="bh-archive-section" id="bh-archive-box" style="display: none;">
-        <h3 class="bh-archive-title">أرشيف الفعاليات والإعلانات — Braina Home</h3>
+        <h3 class="bh-archive-title" id="bh-archive-title">أرشيف الفعاليات والإعلانات — Braina Home</h3>
         <div id="bh-archive-list"></div>
       </div>
     </div>
@@ -190,53 +190,82 @@
 <script src="app.js"></script>
 <script>
   // جلب وقراءة ملف الإعلانات والأرشيف الخارجي تلقائياً
+  const BH_ARCHIVE_TITLES = {
+    ar: "أرشيف الفعاليات والإعلانات — Braina Home",
+    en: "Events & Announcements Archive — Braina Home",
+    tr: "Etkinlik ve Duyuru Arşivi — Braina Home"
+  };
+  let bhAnnouncementsData = [];
+
+  function bhCurrentLang() {
+    const lang = (document.documentElement.lang || "ar").slice(0, 2).toLowerCase();
+    return ["ar", "en", "tr"].includes(lang) ? lang : "ar";
+  }
+
+  function bhPickText(value, lang) {
+    if (value && typeof value === "object") return value[lang] || value.en || value.ar || "";
+    return value || "";
+  }
+
+  function renderBrainaAnnouncements() {
+    const lang = bhCurrentLang();
+    const now = new Date();
+    const topContainer = document.getElementById("bh-top-announcements");
+    const archiveBox = document.getElementById("bh-archive-box");
+    const archiveList = document.getElementById("bh-archive-list");
+    const archiveTitle = document.getElementById("bh-archive-title");
+
+    if (archiveTitle) archiveTitle.textContent = BH_ARCHIVE_TITLES[lang];
+    if (!topContainer || !archiveList) return;
+
+    topContainer.innerHTML = "";
+    archiveList.innerHTML = "";
+    let hasArchived = false;
+
+    bhAnnouncementsData.forEach(item => {
+      const expiryDate = new Date(item.expiresAt);
+      const badge = bhPickText(item.badge, lang);
+      const text = bhPickText(item.text, lang);
+      const dateLabel = bhPickText(item.dateLabel, lang);
+
+      if (now < expiryDate) {
+        topContainer.innerHTML += `
+          <div class="bh-live-banner">
+            <span class="bh-live-badge">${badge}</span>
+            <span>${text}</span>
+          </div>
+        `;
+      } else {
+        hasArchived = true;
+        archiveList.innerHTML += `
+          <div class="bh-archive-item">
+            <span><strong>[${badge}]</strong> ${text}</span>
+            <span class="bh-archive-date">${dateLabel}</span>
+          </div>
+        `;
+      }
+    });
+
+    if (archiveBox) {
+      archiveBox.style.display = hasArchived ? "block" : "none";
+    }
+  }
+
   async function loadBrainaAnnouncements() {
     try {
       const response = await fetch('announcements.json?v=' + new Date().getTime());
       if (!response.ok) return;
-      const brainaAnnouncements = await response.json();
-
-      const now = new Date();
-      const topContainer = document.getElementById("bh-top-announcements");
-      const archiveBox = document.getElementById("bh-archive-box");
-      const archiveList = document.getElementById("bh-archive-list");
-
-      if (!topContainer) return;
-
-      topContainer.innerHTML = "";
-      archiveList.innerHTML = "";
-      let hasArchived = false;
-
-      brainaAnnouncements.forEach(item => {
-        const expiryDate = new Date(item.expiresAt);
-
-        if (now < expiryDate) {
-          // عرض شريط التنويه المؤقت في الأعلى
-          topContainer.innerHTML += `
-            <div class="bh-live-banner">
-              <span class="bh-live-badge">${item.badge}</span>
-              <span>${item.text}</span>
-            </div>
-          `;
-        } else {
-          // نقل الإعلان المنتهي إلى الأرشيف الدائم
-          hasArchived = true;
-          archiveList.innerHTML += `
-            <div class="bh-archive-item">
-              <span><strong>[${item.badge}]</strong> ${item.text}</span>
-              <span class="bh-archive-date">${item.dateLabel}</span>
-            </div>
-          `;
-        }
-      });
-
-      if (hasArchived && archiveBox) {
-        archiveBox.style.display = "block";
-      }
+      bhAnnouncementsData = await response.json();
+      renderBrainaAnnouncements();
     } catch (error) {
       console.error("تعذر تحميل التنويهات:", error);
     }
   }
+
+  new MutationObserver(renderBrainaAnnouncements).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
 
   loadBrainaAnnouncements();
 </script>
