@@ -7,8 +7,14 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '905396506456';
+  var DEFAULT_WA_NUMBER = '905396506456';
+  var SHOWROOM_PHONES = [
+    { key: 'main',   display: '+90 539 650 64 56', wa: '905396506456' },
+    { key: 'second', display: '+90 545 336 06 91', wa: '905453360691' },
+    { key: 'third',  display: '+90 555 101 80 00', wa: '905551018000' }
+  ];
   var STORAGE_KEY = 'braina-quote-cart-v1';
+  var WA_STORAGE_KEY = 'braina-quote-wa-v1';
   var PAGE_SIZE = 16;
 
   /* ---------------------------------------------------------
@@ -53,6 +59,14 @@
       refUrlHint: 'يمكنك لصق رابط أي تصميم يعجبك، أو تفعيل الخيار التالي لإرسال الصورة مباشرة في واتساب.',
       refAttachLabel: 'لدي صورة مرجعية سأرفقها مباشرة في واتساب',
       refInvalidUrl: 'يرجى إدخال رابط يبدأ بـ http:// أو https:// أو ترك الحقل فارغاً.',
+      shareBtnLabel: 'مشاركة رابط الموديل',
+      shareCopiedToast: 'تم نسخ رابط الموديل للمشاركة ✓',
+      prevModelLabel: 'الموديل السابق',
+      nextModelLabel: 'الموديل التالي',
+      workshopTitle: 'مدة التصنيع والمعاينة في المعرض',
+      workshopText: 'مدة التصنيع التقريبية 15–30 يوم عمل بعد اعتماد التصميم والمقاس. تتوفر المعاينة ورفع المقاس في معرضنا: Altınşehir Mah. Canberk Sok. 21/A, Ümraniye / İstanbul.',
+      waSelectLabel: 'اختر رقم واتساب المعرض',
+      waPhoneLabels: { main: 'الرقم الرئيسي', second: 'الرقم الثاني', third: 'الرقم الثالث' },
       addToQuoteBtn: 'أضف إلى قائمة التسعير',
       viewQuoteNow: 'فتح القائمة',
       addedToast: 'تمت إضافة القطعة إلى قائمة التسعير ✓',
@@ -71,11 +85,11 @@
       customerNamePlaceholder: 'الاسم (اختياري)',
       customerCityPlaceholder: 'المدينة / الحي (اختياري — مثال: عمرانية، إسطنبول)',
       removeLabel: 'حذف القطعة',
-      drawerNote: 'سيتم إرسال القائمة برسالة منسقة عبر واتساب إلى الرقم +90 539 650 64 56 لتحديد السعر النهائي وموعد التنفيذ.',
+      drawerNote: function (displayNum) { return 'سيتم إرسال القائمة برسالة منسقة عبر واتساب إلى الرقم \u2066' + displayNum + '\u2069 لتحديد السعر النهائي وموعد التنفيذ.'; },
       depositNote: 'ملاحظة: لا يتم خصم أي مبلغ الآن. بعد اعتماد السعر النهائي معكم، يمكن استكمال دفع العربون لاحقاً عبر رابط دفع آمن.',
       sendWaBtn: 'طلب تسعيرة عبر واتساب',
       copyBtn: 'نسخ الرسالة',
-      clearBtn: 'إفراغ القائمة',
+      clearBtn: 'مسح القائمة',
       copiedToast: 'تم نسخ تفاصيل الطلب بنجاح ✓',
       copyErrorToast: 'تعذر النسخ التلقائي — يرجى استخدام زر واتساب.',
       clearConfirm: 'هل تريد إفراغ جميع القطع من قائمة التسعير؟',
@@ -92,6 +106,8 @@
       waColor: 'اللون',
       waNotes: 'ملاحظات',
       waRefLink: 'رابط الصورة المرجعية',
+      waModelLink: 'رابط الموديل',
+      waTargetNumber: 'رقم المعرض',
       waRefAttachAlert: 'سأرفق الصورة المرجعية هنا مباشرة في واتساب',
       waTotalItems: 'إجمالي الأصناف',
       waTotalUnits: 'إجمالي القطع',
@@ -141,6 +157,14 @@
       refUrlHint: 'Paste a link to an inspiration photo, or check the box below to send it directly on WhatsApp.',
       refAttachLabel: 'I have a reference image and will attach it directly on WhatsApp',
       refInvalidUrl: 'Please enter a valid link starting with http:// or https://, or leave it empty.',
+      shareBtnLabel: 'Share model link',
+      shareCopiedToast: 'Model link copied ✓',
+      prevModelLabel: 'Previous model',
+      nextModelLabel: 'Next model',
+      workshopTitle: 'Production Lead Time & Showroom Visit',
+      workshopText: 'Estimated production is 15–30 business days after design & measurement approval. In-person viewing & measuring available at Altınşehir Mah. Canberk Sok. 21/A, Ümraniye / Istanbul.',
+      waSelectLabel: 'Choose showroom WhatsApp number',
+      waPhoneLabels: { main: 'Main number', second: 'Second number', third: 'Third number' },
       addToQuoteBtn: 'Add to Quote List',
       viewQuoteNow: 'View List',
       addedToast: 'Added to your quote list ✓',
@@ -158,7 +182,7 @@
       customerNamePlaceholder: 'Your name (optional)',
       customerCityPlaceholder: 'City / District (optional — e.g., Ümraniye, Istanbul)',
       removeLabel: 'Remove item',
-      drawerNote: 'Your formatted list will be sent via WhatsApp to +90 539 650 64 56 for final pricing and production schedule.',
+      drawerNote: function (displayNum) { return 'Your formatted list will be sent via WhatsApp to ' + displayNum + ' for final pricing and production schedule.'; },
       depositNote: 'Note: No payment is charged now. Once you approve the final quote, a secure deposit payment link can be completed in Phase 2.',
       sendWaBtn: 'Request Quote on WhatsApp',
       copyBtn: 'Copy Text',
@@ -178,6 +202,8 @@
       waColor: 'Color',
       waNotes: 'Notes',
       waRefLink: 'Reference image link',
+      waModelLink: 'Model link',
+      waTargetNumber: 'Showroom number',
       waRefAttachAlert: 'I will attach the reference image directly here in WhatsApp',
       waTotalItems: 'Total line items',
       waTotalUnits: 'Total units',
@@ -227,6 +253,14 @@
       refUrlHint: 'İlham görselinin bağlantısını yapıştırabilir veya doğrudan WhatsApp’tan göndermek için aşağıyı işaretleyebilirsiniz.',
       refAttachLabel: 'Elimde referans görsel var, doğrudan WhatsApp’ta ekleyeceğim',
       refInvalidUrl: 'Lütfen http:// veya https:// ile başlayan geçerli bir link girin ya da boş bırakın.',
+      shareBtnLabel: 'Model linkini paylaş',
+      shareCopiedToast: 'Model linki kopyalandı ✓',
+      prevModelLabel: 'Önceki model',
+      nextModelLabel: 'Sonraki model',
+      workshopTitle: 'Üretim Süresi & Showroom Ziyareti',
+      workshopText: 'Tasarım ve ölçü onayından sonra tahmini üretim süresi 15–30 iş günüdür. Mağazada inceleme ve ölçü alma imkânı: Altınşehir Mah. Canberk Sok. 21/A, Ümraniye / İstanbul.',
+      waSelectLabel: 'Mağaza WhatsApp numarasını seçin',
+      waPhoneLabels: { main: 'Ana numara', second: 'İkinci numara', third: 'Üçüncü numara' },
       addToQuoteBtn: 'Teklif Listesine Ekle',
       viewQuoteNow: 'Listeyi Gör',
       addedToast: 'Teklif listenize eklendi ✓',
@@ -244,7 +278,7 @@
       customerNamePlaceholder: 'Adınız (isteğe bağlı)',
       customerCityPlaceholder: 'İlçe / Şehir (isteğe bağlı — örn. Ümraniye, İstanbul)',
       removeLabel: 'Ürünü sil',
-      drawerNote: 'Listeniz +90 539 650 64 56 numaralı WhatsApp hattımıza düzenli bir mesaj olarak gönderilir.',
+      drawerNote: function (displayNum) { return 'Listeniz ' + displayNum + ' numaralı WhatsApp hattımıza düzenli bir mesaj olarak gönderilir.'; },
       depositNote: 'Not: Şu an ödeme alınmaz. Fiyat onaylandıktan sonra bir sonraki aşamada güvenli ödeme linki ile kapora ödenebilir.',
       sendWaBtn: 'WhatsApp ile Teklif İste',
       copyBtn: 'Metni Kopyala',
@@ -264,6 +298,8 @@
       waColor: 'Renk',
       waNotes: 'Notlar',
       waRefLink: 'Referans görsel linki',
+      waModelLink: 'Model linki',
+      waTargetNumber: 'Mağaza numarası',
       waRefAttachAlert: 'Referans görseli doğrudan burada WhatsApp’ta paylaşacağım',
       waTotalItems: 'Toplam kalem',
       waTotalUnits: 'Toplam adet',
@@ -294,13 +330,44 @@
     selectedProduct: null,
     selectedMaterial: 'custom',
     cart: loadCart(),
+    selectedWa: loadSelectedWa(),
     customerName: '',
     customerCity: ''
   };
 
   function getLang() {
-    var l = (document.documentElement.lang || 'ar').slice(0, 2).toLowerCase();
-    return UI[l] ? l : 'ar';
+    var htmlLang = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q && UI[q]) return q;
+    var saved = '';
+    try { saved = (localStorage.getItem('braina-lang') || '').slice(0, 2).toLowerCase(); } catch (e) {}
+    if (UI[htmlLang]) return htmlLang;
+    if (UI[saved]) return saved;
+    return 'ar';
+  }
+  function loadSelectedWa() {
+    try {
+      var saved = localStorage.getItem(WA_STORAGE_KEY);
+      if (saved && SHOWROOM_PHONES.some(function (p) { return p.wa === saved; })) return saved;
+    } catch (e) {}
+    return DEFAULT_WA_NUMBER;
+  }
+  function saveSelectedWa(wa) {
+    state.selectedWa = wa;
+    try { localStorage.setItem(WA_STORAGE_KEY, wa); } catch (e) {}
+  }
+  function activePhoneObj() {
+    for (var i = 0; i < SHOWROOM_PHONES.length; i++) {
+      if (SHOWROOM_PHONES[i].wa === state.selectedWa) return SHOWROOM_PHONES[i];
+    }
+    return SHOWROOM_PHONES[0];
+  }
+  function modelShareUrl(code) {
+    var base = location.href.split('#')[0];
+    return base + '#catalog=' + encodeURIComponent(code);
+  }
+  function normalizeForSearch(s) {
+    return String(s || '').toLowerCase().replace(/[\s\-_#]/g, '');
   }
   function t() { return UI[state.lang] || UI.ar; }
   function pick(obj) {
@@ -393,12 +460,14 @@
    * --------------------------------------------------------- */
   function filteredProducts() {
     var q = state.search.trim().toLowerCase();
+    var qNorm = normalizeForSearch(q);
     return products.filter(function (p) {
       if (state.activeCategory !== 'all' && p.category !== state.activeCategory) return false;
       if (!q) return true;
       var cat = catMap[p.category];
       var hay = [
         p.code,
+        p.id,
         p.name && p.name.ar,
         p.name && p.name.en,
         p.name && p.name.tr,
@@ -406,7 +475,7 @@
         cat && cat.title && cat.title.en,
         cat && cat.title && cat.title.tr
       ].join(' ').toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return hay.indexOf(q) !== -1 || (qNorm && normalizeForSearch(hay).indexOf(qNorm) !== -1);
     });
   }
 
@@ -589,6 +658,37 @@
     });
   }
 
+  function modalProductList() {
+    var list = filteredProducts();
+    if (state.selectedProduct && !list.some(function (x) { return x.id === state.selectedProduct.id; })) {
+      return products;
+    }
+    return list;
+  }
+
+  function preloadAdjacentImages(product) {
+    var list = modalProductList();
+    var idx = list.findIndex(function (x) { return x.id === product.id; });
+    if (idx === -1) return;
+    [idx - 1, idx + 1].forEach(function (i) {
+      var target = list[i];
+      if (target && target.image) {
+        var pre = new Image();
+        pre.src = safeImgUrl(target.image);
+      }
+    });
+  }
+
+  function stepModal(delta) {
+    if (!state.selectedProduct) return;
+    var list = modalProductList();
+    if (list.length < 2) return;
+    var idx = list.findIndex(function (x) { return x.id === state.selectedProduct.id; });
+    if (idx === -1) return;
+    var next = list[(idx + delta + list.length) % list.length];
+    openConfigurator(next);
+  }
+
   function openConfigurator(product) {
     var modal = $('bh-custom-modal');
     if (!modal || !product) return;
@@ -605,6 +705,11 @@
     $('bh-m-desc').textContent = pick(product.description);
     $('bh-m-price-hint').textContent = pick(product.priceHint);
 
+    // Toggle prev/next visibility when browsing filtered list
+    var hasMultiple = modalProductList().length > 1;
+    if ($('bh-m-prev')) $('bh-m-prev').hidden = !hasMultiple;
+    if ($('bh-m-next')) $('bh-m-next').hidden = !hasMultiple;
+
     // Reset form fields
     $('bh-m-w').value = '';
     $('bh-m-h').value = '';
@@ -618,9 +723,28 @@
     $('bh-m-ref-error').hidden = true;
 
     renderMaterialChips(product);
+    preloadAdjacentImages(product);
 
-    if (typeof modal.showModal === 'function') modal.showModal();
-    else modal.setAttribute('open', '');
+    if (typeof modal.showModal === 'function' && !modal.open) modal.showModal();
+    else if (!modal.hasAttribute('open')) modal.setAttribute('open', '');
+  }
+
+  function shareCurrentModel() {
+    var p = state.selectedProduct;
+    if (!p) return;
+    var url = modelShareUrl(p.code);
+    var tr = t();
+    if (navigator.share) {
+      navigator.share({
+        title: 'Braina Home — ' + pick(p.name),
+        text: p.code + ' — ' + pick(p.name),
+        url: url
+      }).catch(function () { /* user cancelled */ });
+      return;
+    }
+    copyToClipboard(url).then(function (ok) {
+      showToast(ok ? tr.shareCopiedToast : url);
+    });
   }
 
   function closeConfigurator() {
@@ -850,8 +974,10 @@
    * --------------------------------------------------------- */
   function buildWhatsAppMessage() {
     var tr = t();
+    var phone = activePhoneObj();
     var lines = [];
     lines.push(tr.waGreeting);
+    lines.push(tr.waTargetNumber + ': ' + phone.display);
     lines.push('━━━━━━━━━━━━━━━━');
 
     if (state.customerName.trim()) {
@@ -883,6 +1009,7 @@
       if (item.refAttachOnWa) {
         lines.push('   • 📷 ' + tr.waRefAttachAlert);
       }
+      lines.push('   • ' + tr.waModelLink + ': ' + modelShareUrl(item.code));
       lines.push('');
     });
 
@@ -924,9 +1051,10 @@
   function handleQuoteSubmit() {
     if (state.cart.length === 0) return;
     var tr = t();
+    var phone = activePhoneObj();
     var message = buildWhatsAppMessage();
     var encoded = encodeURIComponent(message);
-    var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encoded;
+    var waUrl = 'https://wa.me/' + phone.wa + '?text=' + encoded;
 
     // =========================================================================
     // [PHASE 2 PLACEHOLDER] — DEPOSIT / ADVANCE PAYMENT INTEGRATION HOOK
@@ -1008,10 +1136,30 @@
     setText('bh-m-ref-attach-label', tr.refAttachLabel);
     setText('bh-m-submit', tr.addToQuoteBtn);
     setText('bh-m-open-list', tr.viewQuoteNow);
+    setText('bh-m-workshop-title', tr.workshopTitle);
+    setText('bh-m-workshop-text', tr.workshopText);
+    if ($('bh-m-share')) {
+      $('bh-m-share').setAttribute('aria-label', tr.shareBtnLabel);
+      $('bh-m-share').setAttribute('title', tr.shareBtnLabel);
+    }
+    if ($('bh-m-prev')) $('bh-m-prev').setAttribute('aria-label', tr.prevModelLabel);
+    if ($('bh-m-next')) $('bh-m-next').setAttribute('aria-label', tr.nextModelLabel);
 
-    // Drawer labels
+    // Drawer labels & WA selector
     setText('bh-drawer-title-text', tr.drawerTitle);
-    setText('bh-drawer-note', tr.drawerNote);
+    setText('bh-wa-select-label', tr.waSelectLabel);
+    var waSel = $('bh-wa-select');
+    if (waSel) {
+      waSel.innerHTML = '';
+      SHOWROOM_PHONES.forEach(function (ph) {
+        var opt = document.createElement('option');
+        opt.value = ph.wa;
+        opt.textContent = ph.display + ' — ' + (tr.waPhoneLabels[ph.key] || ph.key);
+        if (ph.wa === state.selectedWa) opt.selected = true;
+        waSel.appendChild(opt);
+      });
+    }
+    setText('bh-drawer-note', tr.drawerNote(activePhoneObj().display));
     setText('bh-deposit-notice', tr.depositNote);
     setText('bh-wa-submit-label', tr.sendWaBtn);
     setText('bh-copy-quote', tr.copyBtn);
@@ -1073,6 +1221,13 @@
     if ($('bh-drawer-backdrop')) $('bh-drawer-backdrop').addEventListener('click', closeDrawer);
 
     // Drawer footer actions
+    if ($('bh-wa-select')) {
+      $('bh-wa-select').addEventListener('change', function () {
+        saveSelectedWa($('bh-wa-select').value);
+        var dn = $('bh-drawer-note');
+        if (dn) dn.textContent = t().drawerNote(activePhoneObj().display);
+      });
+    }
     if ($('bh-wa-submit')) $('bh-wa-submit').addEventListener('click', handleQuoteSubmit);
     if ($('bh-copy-quote')) {
       $('bh-copy-quote').addEventListener('click', function () {
@@ -1097,9 +1252,18 @@
     // Modal controls
     var modal = $('bh-custom-modal');
     if ($('bh-m-close')) $('bh-m-close').addEventListener('click', closeConfigurator);
+    if ($('bh-m-share')) $('bh-m-share').addEventListener('click', shareCurrentModel);
+    if ($('bh-m-prev')) $('bh-m-prev').addEventListener('click', function () { stepModal(-1); });
+    if ($('bh-m-next')) $('bh-m-next').addEventListener('click', function () { stepModal(1); });
     if (modal) {
       modal.addEventListener('click', function (e) {
         if (e.target === modal) closeConfigurator();
+      });
+      modal.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.key === 'ArrowLeft') stepModal(-1);
+        if (e.key === 'ArrowRight') stepModal(1);
       });
     }
     var mQtyInput = $('bh-m-qty');
@@ -1132,6 +1296,27 @@
     });
 
     applyLanguage();
+
+    // Open model directly when visiting a shared deep link (#catalog=BH-BR-001)
+    function checkDeepLink() {
+      var h = decodeURIComponent(location.hash || '');
+      var m = h.match(/^#catalog=(.+)$/i);
+      if (!m) return;
+      var codeNorm = normalizeForSearch(m[1]);
+      var found = products.find(function (p) {
+        return normalizeForSearch(p.code) === codeNorm || normalizeForSearch(p.id) === codeNorm;
+      });
+      if (found) {
+        state.activeCategory = 'all';
+        renderFilters();
+        renderGrid();
+        var sec = $('catalog');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        openConfigurator(found);
+      }
+    }
+    checkDeepLink();
+    window.addEventListener('hashchange', checkDeepLink);
   }
 
   if (document.readyState === 'loading') {

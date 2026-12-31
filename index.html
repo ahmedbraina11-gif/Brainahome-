@@ -888,7 +888,10 @@
     attributeFilter: ["lang", "dir"]
   });
 </script>
-<!-- زر عائم لقائمة طلب التسعير (أسفل اليسار لمنع التعارض مع زر الدردشة وواتساب) -->
+<!-- خلفية الشريط السفلي الموحّد للجوال فقط (تمنع تراكب الأزرار العائمة مع البطاقات) -->
+<div class="bh-mobile-dock-bg" aria-hidden="true"></div>
+
+<!-- زر قائمة طلب التسعير في الشريط السفلي للجوال (مخفي على الكمبيوتر لوجوده في الهيدر) -->
 <button type="button" class="bh-q-float" id="bh-q-float-btn" aria-label="Open quote list">
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
   <span id="bh-q-float-label">قائمة التسعير</span>
@@ -902,16 +905,29 @@
       <span class="bh-modal-code" id="bh-m-code"></span>
       <span class="bh-modal-cat" id="bh-m-cat"></span>
     </div>
-    <button type="button" class="bh-modal-close" id="bh-m-close" aria-label="Close">&times;</button>
+    <div class="bh-modal-head-actions">
+      <button type="button" class="bh-m-icon-btn" id="bh-m-share" aria-label="Share model link" title="Share model link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <button type="button" class="bh-modal-close" id="bh-m-close" aria-label="Close">&times;</button>
+    </div>
   </div>
   <div class="bh-modal-body">
     <div class="bh-modal-media">
-      <div class="bh-modal-img-frame">
-        <img id="bh-m-img" src="" alt="">
+      <div class="bh-modal-img-wrap">
+        <div class="bh-modal-img-frame">
+          <img id="bh-m-img" src="" alt="">
+        </div>
+        <button type="button" class="bh-m-nav-btn bh-m-nav-prev" id="bh-m-prev" aria-label="Previous model">&#8249;</button>
+        <button type="button" class="bh-m-nav-btn bh-m-nav-next" id="bh-m-next" aria-label="Next model">&#8250;</button>
       </div>
       <div class="bh-modal-price-card">
         <strong id="bh-m-price-label">طلب تفصيل وتسعير (بدون سعر ثابت)</strong>
         <span id="bh-m-price-hint"></span>
+      </div>
+      <div class="bh-workshop-notice">
+        <strong id="bh-m-workshop-title">مدة التصنيع والمعاينة في المعرض</strong>
+        <span id="bh-m-workshop-text">مدة التصنيع التقريبية 15–30 يوم عمل بعد اعتماد التصميم والمقاس. تتوفر المعاينة ورفع المقاس في معرضنا: Altınşehir Mah. Canberk Sok. 21/A, Ümraniye / İstanbul.</span>
       </div>
     </div>
     <form class="bh-modal-form" id="bh-custom-form" novalidate>
@@ -990,6 +1006,10 @@
   </div>
   <div class="bh-drawer-body" id="bh-drawer-body"></div>
   <div class="bh-drawer-foot" id="bh-drawer-foot" hidden>
+    <div class="bh-wa-select-wrap">
+      <label for="bh-wa-select" id="bh-wa-select-label">اختر رقم واتساب المعرض</label>
+      <select class="bh-wa-select" id="bh-wa-select"></select>
+    </div>
     <p class="bh-drawer-note" id="bh-drawer-note"></p>
     <div class="bh-deposit-notice" id="bh-deposit-notice"></div>
     <button type="button" class="bh-btn-wa-quote" id="bh-wa-submit">

@@ -56,13 +56,18 @@
     display: inline;
   }
 }
+@media (max-width: 767px) {
+  /* Avoid duplicated quote button on mobile — handled by clean bottom dock */
+  .bh-q-nav-btn {
+    display: none !important;
+  }
+}
 @media (max-width: 480px) {
   .top { gap: 0.45rem; padding-inline: 0.7rem; }
   .brand { gap: 0.45rem; }
   .brand img { width: 34px; height: 34px; }
   .brand-name { font-size: 1.08rem; letter-spacing: 0.08em; }
   .langs button { padding: 0.3rem 0.52rem; font-size: 0.76rem; min-height: 32px; }
-  .bh-q-nav-btn { padding: 0.28rem 0.58rem; gap: 0.3rem; min-height: 32px; }
 }
 .bh-q-badge {
   display: inline-grid;
@@ -494,43 +499,126 @@
   line-height: 1.45;
 }
 
-/* Floating Quote Cart Trigger (bottom-left — clear of chat & WhatsApp on right!) */
+/* Floating Quote Cart Trigger & Clean Mobile Bottom Dock
+ * - Desktop (>= 768px): Quote List stays cleanly in sticky header (no duplicate float button).
+ * - Mobile (< 768px): One organized bottom bar hosts Quote List + WhatsApp + Chat,
+ *   with safe body/footer bottom padding so card text & buttons are NEVER covered.
+ */
 .bh-q-float {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 9998;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 52px;
-  padding: 0.5rem 1.05rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--bh-velvet) 0%, var(--bh-obsidian) 100%);
-  color: var(--bh-gold-soft);
-  border: 1.5px solid var(--bh-gold);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: none;
 }
-.bh-q-float:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.25);
+
+.bh-mobile-dock-bg {
+  display: none;
 }
-.bh-q-float .bh-q-badge {
-  background: var(--bh-gold);
-  color: var(--bh-obsidian);
-}
-@media (max-width: 520px) {
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .foot {
+    padding-bottom: 1.6rem !important;
+  }
+
+  /* Unified frosted velvet-black dock backdrop */
+  .bh-mobile-dock-bg {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(68px + env(safe-area-inset-bottom, 0px));
+    z-index: 9990;
+    background: linear-gradient(180deg, rgba(5, 26, 20, 0.92), rgba(10, 14, 12, 0.98));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(212, 175, 55, 0.48);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.38);
+    pointer-events: none;
+  }
+
+  /* Slot 1 (left/start): Quote List pill */
   .bh-q-float {
-    bottom: 18px;
-    left: 14px;
-    padding: 0.45rem 0.85rem;
+    position: fixed !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: calc(11px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9995 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 46px;
     min-height: 46px;
-    font-size: 0.82rem;
+    max-width: calc(100vw - 134px);
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--bh-gold-soft), var(--bh-gold));
+    color: var(--bh-obsidian);
+    border: 1px solid var(--bh-gold);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bh-q-float .bh-q-badge {
+    background: var(--bh-obsidian);
+    color: var(--bh-gold-soft);
+    flex-shrink: 0;
+  }
+
+  /* Slot 2 (center-right): Existing WhatsApp floating button */
+  .float-wa,
+  html[lang="ar"] .float-wa,
+  html[dir="rtl"] .float-wa,
+  html[dir="ltr"] .float-wa {
+    position: fixed !important;
+    right: 68px !important;
+    left: auto !important;
+    bottom: calc(11px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9995 !important;
+    width: 46px !important;
+    height: 46px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32) !important;
+  }
+  .float-wa svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  /* Slot 3 (right): Existing Chat widget toggle button */
+  #bh-chat-wrapper {
+    right: 12px !important;
+    left: auto !important;
+    bottom: calc(11px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9996 !important;
+  }
+  #bh-chat-toggle {
+    width: 46px !important;
+    height: 46px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32) !important;
+  }
+  #bh-chat-toggle svg {
+    width: 22px;
+    height: 22px;
+  }
+  #bh-chat-box {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    height: min(490px, calc(100dvh - 140px)) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .bh-toast {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
@@ -590,6 +678,59 @@
   font-size: 0.85rem;
   color: var(--bh-gold-soft);
 }
+.bh-modal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+.bh-m-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--bh-gold-soft);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.bh-m-icon-btn:hover {
+  background: var(--bh-gold);
+  color: var(--bh-obsidian);
+}
+.bh-m-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bh-modal-img-wrap {
+  position: relative;
+}
+.bh-m-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(5, 26, 20, 0.82);
+  color: var(--bh-gold-soft);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+}
+.bh-m-nav-btn:hover {
+  background: var(--bh-gold);
+  color: var(--bh-obsidian);
+}
+.bh-m-nav-prev { left: 0.6rem; }
+.bh-m-nav-next { right: 0.6rem; }
 .bh-modal-close {
   width: 38px;
   height: 38px;
@@ -665,6 +806,51 @@
 .bh-modal-price-card span {
   font-size: 0.82rem;
   color: rgba(237, 230, 218, 0.84);
+}
+.bh-workshop-notice {
+  margin-top: 0.65rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.09);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: rgba(237, 230, 218, 0.88);
+}
+.bh-workshop-notice strong {
+  color: var(--bh-gold-soft);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.bh-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.bh-wa-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.bh-wa-select-wrap label {
+  font-size: 0.78rem;
+  color: var(--bh-gold-soft);
+  font-weight: 600;
+}
+.bh-wa-select {
+  width: 100%;
+  padding: 0.46rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #17201b;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.84rem;
+  direction: ltr;
+}
+.bh-wa-select:focus {
+  outline: none;
+  border-color: var(--bh-gold);
 }
 
 .bh-modal-form {
