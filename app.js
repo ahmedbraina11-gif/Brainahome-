@@ -77,7 +77,7 @@
       var num = document.createElement('span'); num.className = 'num'; num.textContent = p.display;
       left.appendChild(label); left.appendChild(num);
       var a = document.createElement('a'); a.className = 'btn'; a.href = waLink(p.wa);
-      a.target = '_blank'; a.rel = 'noopener'; a.textContent = get(t, 'contact.chat');
+      a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = get(t, 'contact.chat');
       li.appendChild(left); li.appendChild(a); list.appendChild(li);
     });
     $('email').href = 'mailto:' + s.email; $('email').textContent = s.email;
