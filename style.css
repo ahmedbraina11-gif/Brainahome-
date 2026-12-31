@@ -151,9 +151,9 @@ html[lang="ar"] .hero-text h1{ line-height:1.35; }
 .foot img{ border-radius:50%; border:1px solid var(--copper); }
  .float-wa {
   position: fixed !important;
-  right: 1rem !important;
+  right: 27px !important;
   left: auto !important;
-  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 35 !important;
   width: 56px;
   height: 56px;
@@ -168,9 +168,8 @@ html[lang="ar"] .hero-text h1{ line-height:1.35; }
 html[lang="ar"] .float-wa,
 html[dir="rtl"] .float-wa,
 html[dir="ltr"] .float-wa {
-  right: 1rem !important;
+  right: 27px !important;
   left: auto !important;
-}s 
 }
 
 /* lightbox */
@@ -191,6 +190,6 @@ html[dir="ltr"] .float-wa {
 .lb-count{ position:absolute; bottom:1rem; margin:0; font-size:.9rem; opacity:.8; }
 
 @media (prefers-reduced-motion:reduce){
-  html{ scroll-behavior:auto; }f
+  html{ scroll-behavior:auto; }
   *{ transition:none !important; }
 }
